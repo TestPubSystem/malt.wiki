@@ -1,0 +1,101 @@
+@startuml
+
+package TestDesign {
+
+class Test {
+    id
+}
+
+class TestRevision {
+    id
+    test_id
+    title
+    creation_date
+    author_id
+    data
+}
+
+class TestTags {
+    test_id
+    tag
+}
+
+TestRevision }-- Test
+TestTags }-- Test
+
+class Suite {
+    id
+    title
+}
+
+class TestSuiteRelation {
+    test_id
+    suite_id
+}
+
+(Test, Suite) -- TestSuiteRelation
+
+}
+package Testing {
+
+class TestResult {
+    id
+    revision_id
+    version_id
+    platform_id
+    --
+    status
+    comment
+    data
+    --
+    author_id
+    creation_date
+    completor_id
+    completion_date
+}
+
+TestResult }-- TestRevision
+
+
+
+
+class Run {
+    id
+    suite_id
+    version_id
+    platform_id
+    --
+    author_id
+    creation_date
+}
+
+class RunTestRevisionRelation {
+    run_id
+    revision_id
+}
+
+(Run ,TestRevision) -- RunTestRevisionRelation
+
+
+class ProductVersion {
+    id
+    version
+}
+
+class Platform {
+    id
+    title
+}
+
+TestResult }-- ProductVersion
+TestResult }-- Platform
+
+Run }-- ProductVersion
+Run }-- Platform
+
+
+}
+
+
+
+@enduml
